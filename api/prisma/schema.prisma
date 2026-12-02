@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  FARMER
+  BUYER
+  ADMIN
+}
+
+enum ListingStatus {
+  ACTIVE
+  SOLD
+  CLOSED
+}
+
+enum EnquiryStatus {
+  NEW
+  REPLIED
+  CLOSED
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String
+  phone     String?
+  email     String    @unique
+  password  String
+  role      Role      @default(BUYER)
+  state     String?
+  createdAt DateTime  @default(now())
+  listings  Listing[]
+  enquiries Enquiry[]
+}
+
+model Crop {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  category    String
+  imageUrl    String?
+  listings    Listing[]
+  pricePoints PricePoint[]
+}
+
+model Listing {
+  id           Int           @id @default(autoincrement())
+  farmer       User          @relation(fields: [farmerId], references: [id])
+  farmerId     Int
+  crop         Crop          @relation(fields: [cropId], references: [id])
+  cropId       Int
+  quantity     Int
+  unit         String
+  pricePerUnit Int
+  state        String
+  description  String?
+  status       ListingStatus @default(ACTIVE)
+  createdAt    DateTime      @default(now())
+  enquiries    Enquiry[]
+
+  @@index([cropId, state])
+}
+
+model Enquiry {
+  id        Int           @id @default(autoincrement())
+  listing   Listing       @relation(fields: [listingId], references: [id])
+  listingId Int
+  buyer     User          @relation(fields: [buyerId], references: [id])
+  buyerId   Int
+  message   String
+  status    EnquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+}
+
+model PricePoint {
+  id         Int      @id @default(autoincrement())
+  crop       Crop     @relation(fields: [cropId], references: [id])
+  cropId     Int
+  price      Int
+  state      String
+  recordedAt DateTime @default(now())
+
+  @@index([cropId, recordedAt])
+}
