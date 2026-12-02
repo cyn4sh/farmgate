@@ -5,9 +5,10 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CropsModule } from './crops/crops.module.js';
 import { ListingsModule } from './listings/listings.module.js';
+import { EnquiriesModule } from './enquiries/enquiries.module.js';
 
 @Module({
-  imports: [PrismaModule, AuthModule, CropsModule, ListingsModule],
+  imports: [PrismaModule, AuthModule, CropsModule, ListingsModule,EnquiriesModule],
   controllers: [AppController],
   providers: [AppService],
 })
