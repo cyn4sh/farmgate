@@ -1,13 +1,22 @@
+import { Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import Navbar from './components/Navbar'
+import HomePage from './pages/HomePage'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
+
 export default function App() {
   return (
-    <main className="min-h-screen bg-leaf-900 p-10 text-cream">
-      <h1 className="text-5xl">FarmGate</h1>
-      <p className="mt-3 max-w-md text-leaf-200">
-        Know the price at the farm gate before you sell or buy.
-      </p>
-      <button className="mt-6 rounded-full bg-sun px-6 py-3 font-semibold text-soil-950">
-        Browse produce
-      </button>
-    </main>
+    <AuthProvider>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/listings" element={<p className="p-10">Listings are coming next.</p>} />
+        </Routes>
+      </main>
+    </AuthProvider>
   )
 }
