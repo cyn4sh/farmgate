@@ -3,9 +3,11 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CropsModule } from './crops/crops.module.js';
+import { ListingsModule } from './listings/listings.module.js';
 
 @Module({
-  imports: [PrismaModule, AuthModule],
+  imports: [PrismaModule, AuthModule, CropsModule, ListingsModule],
   controllers: [AppController],
   providers: [AppService],
 })
