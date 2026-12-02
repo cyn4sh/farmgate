@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-soil-950: #1d140d;
+  --color-soil-800: #3a2616;
+  --color-soil-600: #6b4423;
+  --color-soil-300: #c9a77c;
+  --color-leaf-900: #14301f;
+  --color-leaf-700: #235a33;
+  --color-leaf-500: #3f8a4d;
+  --color-leaf-200: #bfdcb4;
+  --color-cream: #f7f1e3;
+  --color-sun: #f2a33a;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-soil-950 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
