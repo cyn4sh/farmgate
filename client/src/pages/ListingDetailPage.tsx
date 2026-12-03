@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import CropImage from '../components/CropImage'
 import { useAuth } from '../context/AuthContext'
 import { api, ApiError } from '../lib/api'
 import { naira } from '../lib/format'
@@ -50,6 +51,9 @@ export default function ListingDetailPage() {
       <Link to="/listings" className="text-sm font-semibold text-leaf-700 underline">
         Back to listings
       </Link>
+      <div className="relative mt-4 h-56 overflow-hidden rounded-2xl bg-leaf-700">
+        <CropImage name={listing.crop.name} />
+      </div>
       <div className="mt-4 rounded-2xl bg-leaf-900 p-8 text-cream">
         <p className="text-sm uppercase tracking-wide text-leaf-200">
           {listing.crop.category}
