@@ -47,3 +47,26 @@ export interface Enquiry {
   listing: Listing
   buyer?: { id: number; name: string; email: string; phone: string | null }
 }
+
+
+export interface PriceHistory {
+  crop: { id: number; name: string }
+  points: { price: number; state: string; recordedAt: string }[]
+}
+
+export interface AdminStats {
+  users: number
+  farmers: number
+  buyers: number
+  activeListings: number
+  enquiries: number
+  newEnquiries: number
+}
+
+export interface AdminUser {
+  id: number
+  name: string
+  email: string
+  role: Role
+  state: string | null
+}

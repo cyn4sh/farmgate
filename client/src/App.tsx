@@ -9,6 +9,8 @@ import ListingDetailPage from './pages/ListingDetailPage'
 import NewListingPage from './pages/NewListingPage'
 import MyListingsPage from './pages/MyListingsPage'
 import EnquiriesPage from './pages/EnquiriesPage'
+import PricesPage from './pages/PricesPage'
+import AdminPage from './pages/AdminPage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 export default function App() {
@@ -22,6 +24,8 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/listings" element={<ListingsPage />} />
           <Route path="/listings/:id" element={<ListingDetailPage />} />
+          <Route path="/prices" element={<PricesPage />} />
+          <Route path="/admin" element={<ProtectedRoute role="ADMIN"><AdminPage /></ProtectedRoute>} />
           <Route path="/listings/new" element={<ProtectedRoute role="FARMER"><NewListingPage /></ProtectedRoute>} />
           <Route path="/my-listings" element={<ProtectedRoute role="FARMER"><MyListingsPage /></ProtectedRoute>} />
           <Route path="/enquiries/incoming" element={<ProtectedRoute role="FARMER"><EnquiriesPage key="incoming" view="incoming" /></ProtectedRoute>} />

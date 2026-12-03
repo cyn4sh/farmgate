@@ -14,6 +14,14 @@ export default function Navbar() {
           <NavLink to="/listings" className="hover:text-sun">
             Browse
           </NavLink>
+          <NavLink to="/prices" className="hover:text-sun">
+            Prices
+          </NavLink>
+          {user?.role === 'ADMIN' && (
+            <NavLink to="/admin" className="hover:text-sun">
+              Admin
+            </NavLink>
+          )}
           {user?.role === 'FARMER' && (
             <>
               <NavLink to="/my-listings" className="hover:text-sun">
