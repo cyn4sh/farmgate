@@ -7,7 +7,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-20 border-b border-leaf-700/40 bg-leaf-900/95 text-cream backdrop-blur">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
-        <Link to="/" className="font-display text-2xl">
+        <Link to="/" className="flex items-center gap-2 font-display text-2xl">
+          <img src="/favicon.svg" alt="" className="h-9 w-9" />
           FarmGate
         </Link>
         <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
