@@ -37,3 +37,13 @@ export interface Paginated<T> {
   data: T[]
   meta: { total: number; page: number; limit: number; totalPages: number }
 }
+
+export interface Enquiry {
+  id: number
+  listingId: number
+  message: string
+  status: 'NEW' | 'REPLIED' | 'CLOSED'
+  createdAt: string
+  listing: Listing
+  buyer?: { id: number; name: string; email: string; phone: string | null }
+}
